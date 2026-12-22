@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8f5f8">
+<title>مصاريفي</title>
+<style>
+:root{--ink:#172b3a;--muted:#6d7d89;--blue:#087fc5;--green:#0aa77c;--red:#e33e5c;--bg:#eef5f8;--card:#fff;--line:#e5edf1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#e1f4fa,#f4f7f8 55%,#e8f5ef);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto;padding:18px 16px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 22px}.identity{display:flex;align-items:center;gap:12px}.brandicon{width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#079d9b,#0875d8);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px #087fc533}.brandicon svg{width:34px}.name{font-size:21px;font-weight:800}.date{font-size:13px;color:var(--muted);margin-top:4px}.top-actions{display:flex;gap:8px}.circle{width:46px;height:46px;border:1px solid #e4ebef;border-radius:16px;background:#fff;font-size:21px;box-shadow:0 4px 12px #24465b0d}
+.balance{border-radius:34px;padding:24px 22px 20px;color:#fff;background:radial-gradient(circle at 10% 15%,#25996c 0,transparent 38%),linear-gradient(125deg,#078eae,#0871df 90%);box-shadow:0 14px 28px #087fc52b;margin-bottom:22px;overflow:hidden}.balance-head{display:flex;justify-content:space-between;align-items:center;color:#e7f8ff;font-size:15px}.date-pill{background:#ffffff30;border:1px solid #ffffff24;padding:7px 13px;border-radius:22px;font-size:12px}.balance-number{font-size:clamp(36px,9vw,52px);font-weight:800;margin:20px 0 22px;direction:ltr;text-align:right}.balance-number small{font-size:16px}.balance-parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.part{border:1px solid #ffffff42;background:#ffffff24;border-radius:22px;padding:13px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.part span{font-size:13px;color:#e8f8ff}.part strong{display:block;font-size:20px;margin-top:4px;direction:ltr}.part-icon{width:45px;height:45px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:23px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.action{border-radius:25px;min-height:142px;border:1px solid #d4e6ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;box-shadow:0 5px 14px #24465b08}.action .ico{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;color:white;font-size:34px}.income-action{background:linear-gradient(145deg,#e4fff3,#d4f8e9);color:#07976d}.income-action .ico{background:linear-gradient(145deg,#0fbd8b,#079b70)}.expense-action{background:linear-gradient(145deg,#fff0f2,#ffe4e9);color:#cf3150}.expense-action .ico{background:linear-gradient(145deg,#f24a68,#d91f4a)}.backup-action{background:linear-gradient(145deg,#eaf3ff,#dceaff);color:#2864c9}.backup-action .ico{background:linear-gradient(145deg,#4388f0,#245ed0)}
+.panel{background:var(--card);border:1px solid #e4edf1;border-radius:27px;padding:20px;margin-bottom:17px;box-shadow:0 6px 18px #24465b0b}.panel-title{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px;margin-bottom:16px}.title-side{display:flex;align-items:center;gap:10px}.title-icon{width:42px;height:42px;border-radius:15px;background:#f7f0e8;display:grid;place-items:center;font-size:22px}.progress{height:13px;border-radius:20px;background:#edf2f5;overflow:hidden;border:1px solid #e2e9ed}.progress>i{height:100%;display:block;background:linear-gradient(90deg,#11b78b,#0789c6);border-radius:20px;width:0}.budget-foot{display:flex;justify-content:space-between;gap:8px;color:#5d6e7a;font-size:13px;margin-top:12px}.transactions{display:flex;flex-direction:column;gap:0}.tx{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.tx:last-child{border-bottom:0}.tx-name{font-weight:700;font-size:14px}.tx-date{font-size:12px;color:var(--muted);margin-top:4px}.tx-amount{font-weight:800;color:var(--red);white-space:nowrap}.delete{border:0;background:#fff0f2;color:#c52e4a;border-radius:10px;padding:5px 9px;margin-right:5px}.empty{color:var(--muted);text-align:center;padding:18px 4px;font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid #e4edf1;display:flex;justify-content:space-around;padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));z-index:5}.navbtn{border:0;background:transparent;color:#7c8992;min-width:65px;padding:8px 12px;border-radius:17px;font-size:12px;display:grid;gap:3px;justify-items:center}.navbtn b{font-size:21px}.navbtn.active{background:#e3f4fa;color:#087eae;font-weight:800}
+.modalback{position:fixed;inset:0;background:#102b3b88;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modalback.show{display:flex}.modal{background:#fff;border-radius:25px;padding:22px;width:min(440px,100%);box-shadow:0 20px 60px #102b3b44}.modal h2{margin:0 0 15px;font-size:20px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1px solid #dce6eb;border-radius:13px;background:#fbfdfe;outline:none}.primary{width:100%;border:0;border-radius:14px;padding:13px;background:linear-gradient(100deg,#079c9c,#0875d8);color:#fff;font-weight:800;margin-top:10px}.secondary{width:100%;border:0;background:#eef3f6;color:#4b5e69;border-radius:13px;padding:11px;margin-top:8px}.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.loginbox{width:min(420px,100%);background:#fff;border:1px solid #e2edf1;border-radius:30px;padding:27px;box-shadow:0 18px 50px #1c506b18}.loginbrand{text-align:center;margin-bottom:22px}.loginbrand .brandicon{margin:0 auto 12px}.loginbrand h1{margin:0;font-size:25px}.loginbrand p{color:var(--muted);font-size:13px}.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}.hidden{display:none!important}
+@media(max-width:420px){.app{padding:12px 12px 95px}.balance{padding:20px 17px;border-radius:29px}.part{padding:10px}.part strong{font-size:16px}.actions{gap:8px}.action{min-height:125px;font-size:13px;border-radius:20px}.action .ico{width:50px;height:50px}.panel{padding:16px;border-radius:23px}.panel-title{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login">
+ <div class="loginbox">
+  <div class="loginbrand"><div class="brandicon">▣</div><h1>مصاريفي</h1><p id="loginSubtitle">أنشئ حسابك المحلي للبدء</p></div>
+  <div class="field"><label>اسم المستخدم</label><input id="loginUser" autocomplete="username" placeholder="اكتب اسم المستخدم"></div>
+  <div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></div>
+  <div class="field hidden" id="confirmField"><label>تأكيد كلمة المرور</label><input id="loginConfirm" type="password" placeholder="أعد كتابة كلمة المرور"></div>
+  <button class="primary" id="loginButton">إنشاء الحساب</button>
+  <p class="hint" id="loginHint">في أول استعمال، اختر اسم مستخدم وكلمة مرور. ستُحفظ بيانات الدخول على هذا الجهاز فقط.</p>
+  <p class="hint">تنبيه: هذه حماية محلية أساسية داخل المتصفح، وليست نظام أمان مشفراً أو حساباً سحابياً.</p>
+ </div>
+</div>
+<div id="appScreen" class="hidden">
+ <main class="app">
+  <div class="top">
+   <div class="identity"><div class="brandicon">▣</div><div><div class="name" id="helloName">مصاريفي</div><div class="date" id="todayDate"></div></div></div>
+   <div class="top-actions"><button class="circle" id="lockBtn" title="تسجيل الخروج">🔒</button><button class="circle" id="themeBtn" title="الوضع الليلي">🌙</button></div>
+  </div>
+  <section class="balance">
+   <div class="balance-head"><span>الرصيد الكلي الحالي</span><span class="date-pill" id="monthPill"></span></div>
+   <div class="balance-number"><span id="balanceValue">0.00</span> <small>د.م.</small></div>
+   <div class="balance-parts">
+    <div class="part"><div><span>مصاريف الشهر</span><strong id="spentValue">0.00</strong></div><div class="part-icon">↓</div></div>
+    <div class="part"><div><span>مداخيل الشهر</span><strong id="incomeValue">0.00</strong></div><div class="part-icon">↑</div></div>
+   </div>
+  </section>
+  <section class="actions">
+   <button class="action income-action" id="newIncome"><span class="ico">＋</span>إضافة دخل</button>
+   <button class="action expense-action" id="newExpense"><span class="ico">−</span>إضافة مصروف</button>
+   <button class="action backup-action" id="backupBtn"><span class="ico">✓</span>نسخة احتياطية</button>
+  </section>
+  <section class="panel">
+   <div class="panel-title"><span class="title-side"><span class="title-icon">🎯</span> الميزانية الشهرية</span><span id="budgetPercent" style="color:#079b79;font-size:15px">0%</span></div>
+   <div class="progress"><i id="budgetBar"></i></div>
+   <div class="budget-foot"><span id="budgetSpent">المصروف: 0 د.م.</span><span id="budgetLimit">الحد: 0 د.م.</span></div>
+  </section>
+  <section class="panel" id="debtsPanel">
+   <div class="panel-title"><span class="title-side"><span class="title-icon">🤝</span> القروض والديون</span><button class="delete" id="addDebtBtn">＋ تسجيل دين</button></div>
+   <div class="budget-foot" style="margin:0 0 10px"><span id="owedTotal">ديون عليك: 0 د.م.</span><span id="lentTotal">ديون لك: 0 د.م.</span></div>
+   <div id="debtsList"><div class="empty">لا توجد ديون مسجلة بعد.</div></div>
+  </section>
+  <section class="panel">
+   <div class="panel-title"><span class="title-side"><span class="title-icon">💳</span> آخر العمليات</span><button class="delete" id="clearBtn">حذف الكل</button></div>
+   <div class="transactions" id="transactions"><div class="empty">لا توجد عمليات مسجلة بعد.</div></div>
+  </section>
+ </main>
+ <nav class="bottom">
+  <button class="navbtn" id="settingsBtn"><b>⚙️</b>الإعدادات</button>
+  <button class="navbtn" id="backupNav"><b>☑️</b>النسخ</button>
+  <button class="navbtn" id="financeNav"><b>💰</b>المالية</button>
+  <button class="navbtn active" id="homeNav"><b>🏠</b>الرئيسية</button>
+ </nav>
+</div>
+<div class="modalback" id="modalBack">
+ <div class="modal">
+  <h2 id="modalTitle">إضافة عملية</h2>
+  <div class="field"><label>المبلغ (درهم)</label><input id="opAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="مثلاً 150"></div>
+  <div class="field"><label>التصنيف</label><select id="opCategory"><option>الراتب الشهري</option><option>الراتب الإضافي</option><option>الغذاء</option><option>الكهرباء والماء</option><option>النقل</option><option>الأطفال</option><option>الصحة</option><option>الملابس</option><option>مصاريف المنزل</option><option>أخرى</option></select></div>
+  <div class="field"><label>التاريخ</label><input id="opDate" type="date"></div>
+  <div class="field"><label>ملاحظة (اختياري)</label><input id="opNote" maxlength="80" placeholder="تفاصيل العملية"></div>
+  <button class="primary" id="saveOp">حفظ العملية</button><button class="secondary" id="closeModal">إلغاء</button>
+ </div>
+</div>
+<div class="modalback" id="debtModalBack"><div class="modal">
+<h2>تسجيل قرض أو دين</h2>
+<div class="field"><label>نوع العملية</label><select id="debtType"><option value="owed">قرض أخذته (دين عليك)</option><option value="lent">مال أقرضته (دين لك)</option></select></div>
+<div class="field"><label>اسم الشخص أو الجهة</label><input id="debtPerson" placeholder="اسم الشخص أو المؤسسة"></div>
+<div class="field"><label>المبلغ (درهم)</label><input id="debtAmount" type="number" min="0.01" step="0.01"></div>
+<div class="field"><label>تاريخ العملية</label><input id="debtDate" type="date"></div>
+<div class="field"><label>تاريخ السداد المتوقع (اختياري)</label><input id="debtDue" type="date"></div>
+<div class="field"><label>ملاحظة (اختياري)</label><input id="debtNote" maxlength="100"></div>
+<button class="primary" id="saveDebt">حفظ الدين</button><button class="secondary" id="closeDebt">إلغاء</button>
+</div></div>
+<input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+<script>
+const $=id=>document.getElementById(id), KEY='masarifi_redesign_data_v2', AUTH='masarifi_local_auth_v1';
+let data={transactions:[],debts:[],budget:4000}, mode='expense', auth=null;
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>Number(n||0).toLocaleString('ar-MA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function read(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.transactions))data={transactions:x.transactions,debts:Array.isArray(x.debts)?x.debts:[],budget:Number(x.budget)||4000}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function showApp(){ $('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');$('helloName').textContent=auth.username;$('todayDate').textContent=new Date().toLocaleDateString('ar-MA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('monthPill').textContent=new Date().toLocaleDateString('ar-MA',{month:'long',year:'numeric'});render()}
+function setupLogin(){try{auth=JSON.parse(localStorage.getItem(AUTH))}catch(e){auth=null}if(auth){$('loginSubtitle').textContent='سجل الدخول للمتابعة';$('loginButton').textContent='تسجيل الدخول';$('confirmField').classList.add('hidden');$('loginHint').textContent='أدخل اسم المستخدم وكلمة المرور اللذين أنشأتهما سابقاً.'}else{$('loginSubtitle').textContent='أنشئ حسابك المحلي للبدء';$('loginButton').textContent='إنشاء الحساب';$('confirmField').classList.remove('hidden')}}
+$('loginButton').onclick=()=>{const u=$('loginUser').value.trim(),p=$('loginPass').value;if(!u||!p){alert('يرجى إدخال اسم المستخدم وكلمة المرور.');return}if(auth){if(u===auth.username&&p===auth.password){showApp()}else alert('اسم المستخدم أو كلمة المرور غير صحيح.')}else{if(p.length<4){alert('اجعل كلمة المرور 4 أحرف أو أرقام على الأقل.');return}if(p!==$('loginConfirm').value){alert('تأكيد كلمة المرور غير مطابق.');return}auth={username:u,password:p};localStorage.setItem(AUTH,JSON.stringify(auth));showApp()}};
+function render(){
+ const tx=data.transactions, debts=data.debts||[];
+ const cashIn=tx.filter(t=>['income','loan_received','debt_repayment_received'].includes(t.type)).reduce((s,t)=>s+t.amount,0);
+ const cashOut=tx.filter(t=>['expense','loan_lent','debt_repayment_paid'].includes(t.type)).reduce((s,t)=>s+t.amount,0);
+ const balance=cashIn-cashOut, month=today().slice(0,7);
+ const mi=tx.filter(t=>t.date&&t.date.slice(0,7)===month&&t.type==='income').reduce((s,t)=>s+t.amount,0);
+ const mo=tx.filter(t=>t.date&&t.date.slice(0,7)===month&&t.type==='expense').reduce((s,t)=>s+t.amount,0);
+ $('balanceValue').textContent=money(balance);$('incomeValue').textContent=money(mi);$('spentValue').textContent=money(mo);
+ let pct=data.budget>0?Math.min(100,Math.round(mo/data.budget*100)):0;
+ $('budgetPercent').textContent=pct+'%';$('budgetBar').style.width=pct+'%';
+ $('budgetSpent').textContent='المصروف: '+money(mo)+' د.م.';$('budgetLimit').textContent='الحد: '+money(data.budget)+' د.م.';
+ const owed=debts.filter(d=>d.type==='owed').reduce((s,d)=>s+Math.max(0,d.amount-d.paid),0);
+ const lent=debts.filter(d=>d.type==='lent').reduce((s,d)=>s+Math.max(0,d.amount-d.paid),0);
+ $('owedTotal').textContent='ديون عليك: '+money(owed)+' د.م.';$('lentTotal').textContent='ديون لك: '+money(lent)+' د.م.';
+ const dl=$('debtsList');dl.innerHTML='';
+ if(!debts.length)dl.innerHTML='<div class="empty">لا توجد ديون مسجلة بعد.</div>';
+ [...debts].reverse().forEach(d=>{
+  const rem=Math.max(0,d.amount-d.paid),row=document.createElement('div');row.className='tx';
+  const info=document.createElement('div'),nm=document.createElement('div');nm.className='tx-name';nm.textContent=d.person+' · '+(d.type==='owed'?'دين عليك':'دين لك');
+  const sub=document.createElement('div');sub.className='tx-date';sub.textContent='الأصل '+money(d.amount)+' · المسدد '+money(d.paid)+' · المتبقي '+money(rem)+' د.م. '+(d.due?'· الاستحقاق '+d.due:'');
+  info.append(nm,sub);const controls=document.createElement('div');
+  if(rem>0){const pay=document.createElement('button');pay.className='delete';pay.style.color='#087b5c';pay.textContent=d.type==='owed'?'تسديد':'استرجاع';pay.onclick=()=>repayDebt(d.id);controls.append(pay)}
+  const del=document.createElement('button');del.className='delete';del.textContent='حذف';del.onclick=()=>{if(confirm('سيتم حذف الدين وحركاته المرتبطة من الرصيد. هل تريد المتابعة؟')){data.debts=data.debts.filter(x=>x.id!==d.id);data.transactions=data.transactions.filter(t=>t.debtId!==d.id&&t.id!==d.id+'-cash');save();render()}};controls.append(del);
+  row.append(info,controls);dl.append(row);
+ });
+ const list=$('transactions');list.innerHTML='';
+ if(!tx.length){list.innerHTML='<div class="empty">لا توجد عمليات مسجلة بعد.</div>';return}
+ [...tx].reverse().slice(0,30).forEach(t=>{
+  const row=document.createElement('div');row.className='tx';const left=document.createElement('div'),nm=document.createElement('div');nm.className='tx-name';nm.textContent=t.category+(t.note?' — '+t.note:'');
+  const dt=document.createElement('div');dt.className='tx-date';dt.textContent=t.date;left.append(nm,dt);
+  const right=document.createElement('div'),val=document.createElement('span');val.className='tx-amount';
+  const positive=['income','loan_received','debt_repayment_received'].includes(t.type);val.style.color=positive?'#079b70':'#d93450';val.textContent=(positive?'+':'−')+money(t.amount)+' د.م.';
+  const del=document.createElement('button');del.className='delete';del.textContent='حذف';del.onclick=()=>{data.transactions=data.transactions.filter(x=>x.id!==t.id);save();render()};
+  right.append(val,del);row.append(left,right);list.append(row);
+ });
+}
+function repayDebt(id){
+ const d=data.debts.find(x=>x.id===id);if(!d)return;
+ const remaining=Math.max(0,d.amount-d.paid),raw=prompt('أدخل مبلغ العملية، المتبقي '+money(remaining)+' درهم:',String(remaining));
+ if(raw===null)return;const amount=Number(raw);
+ if(!Number.isFinite(amount)||amount<=0||amount>remaining){alert('أدخل مبلغاً صحيحاً لا يتجاوز المتبقي.');return}
+ d.paid+=amount;
+ data.transactions.push({id:Date.now().toString(),type:d.type==='owed'?'debt_repayment_paid':'debt_repayment_received',amount,category:(d.type==='owed'?'سداد دين: ':'استرجاع دين: ')+d.person,date:today(),note:'تسديد دين',debtId:d.id});
+ save();render();
+}
+function openModal(type){mode=type;$('modalTitle').textContent=type==='income'?'إضافة دخل جديد':'إضافة مصروف جديد';$('opCategory').value=type==='income'?'الراتب الإضافي':'الغذاء';$('opDate').value=today();$('opAmount').value='';$('opNote').value='';$('modalBack').classList.add('show')}
+$('newIncome').onclick=()=>openModal('income');$('newExpense').onclick=()=>openModal('expense');$('closeModal').onclick=()=>$('modalBack').classList.remove('show');
+$('saveOp').onclick=()=>{const amount=Number($('opAmount').value);if(!Number.isFinite(amount)||amount<=0){alert('أدخل مبلغاً صحيحاً أكبر من صفر.');return}data.transactions.push({id:Date.now().toString()+Math.random().toString(16).slice(2),type:mode,amount,category:$('opCategory').value,date:$('opDate').value||today(),note:$('opNote').value.trim()});save();render();$('modalBack').classList.remove('show')};
+function backup(){const payload={app:'مصاريفي',version:3,createdAt:new Date().toISOString(),data,auth};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='نسخة-مصاريفي-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
+$('backupBtn').onclick=backup;$('backupNav').onclick=backup;$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=JSON.parse(await f.text()),d=b.data;if(!d||!Array.isArray(d.transactions))throw Error();if(confirm('سيتم استبدال العمليات الحالية بالنسخة المختارة. هل تريد المتابعة؟')){data={transactions:d.transactions,debts:Array.isArray(d.debts)?d.debts:[],budget:Number(d.budget)||4000};save();if(b.auth){auth=b.auth;localStorage.setItem(AUTH,JSON.stringify(auth))}render();alert('تم استرجاع النسخة بنجاح.')}}catch(err){alert('الملف غير صالح أو ليس نسخة احتياطية من مصاريفي.')}e.target.value=''};
+function restorePick(){$('restoreFile').click()}$('settingsBtn').onclick=()=>{const v=prompt('أدخل الحد الشهري للميزانية بالدرهم:',String(data.budget));if(v!==null&&Number(v)>0){data.budget=Number(v);save();render()}};$('financeNav').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('homeNav').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('clearBtn').onclick=()=>{if(confirm('هل تريد حذف جميع العمليات؟')){data.transactions=[];save();render()}};$('lockBtn').onclick=()=>{ $('appScreen').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('loginPass').value='';$('loginConfirm').value='';setupLogin()};$('themeBtn').onclick=()=>document.body.classList.toggle('night');$('backupBtn').ondblclick=restorePick;$('backupNav').oncontextmenu=e=>{e.preventDefault();restorePick()};$('backupBtn').title='اضغط مطولاً لاسترجاع نسخة احتياطية';$('backupNav').title='اضغط مطولاً لاسترجاع نسخة احتياطية';
+$('addDebtBtn').onclick=()=>{$('debtPerson').value='';$('debtAmount').value='';$('debtDate').value=today();$('debtDue').value='';$('debtNote').value='';$('debtModalBack').classList.add('show')};
+$('closeDebt').onclick=()=>$('debtModalBack').classList.remove('show');
+$('saveDebt').onclick=()=>{
+ const person=$('debtPerson').value.trim(),amount=Number($('debtAmount').value),type=$('debtType').value,date=$('debtDate').value||today();
+ if(!person){alert('يرجى إدخال اسم الشخص أو الجهة.');return}
+ if(!Number.isFinite(amount)||amount<=0){alert('يرجى إدخال مبلغ صحيح.');return}
+ const debt={id:Date.now().toString()+Math.random().toString(16).slice(2),type,person,amount,paid:0,date,due:$('debtDue').value,note:$('debtNote').value.trim()};
+ data.debts=data.debts||[];data.debts.push(debt);
+ data.transactions.push({id:debt.id+'-cash',type:type==='owed'?'loan_received':'loan_lent',amount,category:type==='owed'?'قرض مستلم: '+person:'مبلغ مُقرض: '+person,date,note:'تسجيل دين'});
+ save();render();$('debtModalBack').classList.remove('show');
+};
+read();setupLogin();$('opDate').value=today();$('debtDate').value=today();
+</script>
+</body>
+</html>
